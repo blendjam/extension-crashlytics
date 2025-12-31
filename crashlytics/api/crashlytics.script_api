@@ -1,0 +1,3 @@
+- name: crashlytics
+  type: table
+  desc: Functions and constants for interacting with crashlytics

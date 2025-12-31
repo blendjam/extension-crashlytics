@@ -4,7 +4,9 @@
 
 static const luaL_reg lua_functions[] = {
 	{"init", EXTENSION_INIT},
-	{"crash", EXTENSION_CRASH},
+	{"record_exception", EXTENSION_RECORD_EXCEPTION},
+	{"set_user_id", EXTENSION_SET_USER_ID},
+	{"log", EXTENSION_LOG},
 	{0, 0}
 };
 

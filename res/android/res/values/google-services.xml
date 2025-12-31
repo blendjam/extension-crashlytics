@@ -1,0 +1,8 @@
+Follow https://defold.com/extension-firebase/
+2.2 Setup for Android 
+Run generate_xml_from_google_services_json.py or generate_xml_from_google_services_json.exe (both from Firebase C++ SDK) to convert the previously downloaded google-services.json to an Android resource XML:
+$ ./generate_xml_from_google_services_json.py -i google-services.json -o google-services.xml
+
+<!-- Important: Add this line in the google-services.xml file -->
+  <string name="com.crashlytics.android.build_id">1</string>
+<!-- -->

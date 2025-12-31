@@ -1,0 +1,2 @@
+-ignorewarnings
+-keep,includedescriptorclasses public class com.google.firebase.crashlytics.FirebaseCrashlytics; { * ; }

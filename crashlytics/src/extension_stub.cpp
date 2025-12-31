@@ -7,8 +7,18 @@ int EXTENSION_INIT(lua_State *L) {
 	return 0;
 }
 
-int EXTENSION_CRASH(lua_State *L) {
-	dmLogInfo("crash");
+int EXTENSION_RECORD_EXCEPTION(lua_State *L) {
+	dmLogInfo("record_exception");
+	return 0;
+}
+
+int EXTENSION_LOG(lua_State *L) {
+	dmLogInfo("log");
+	return 0;
+}
+
+int EXTENSION_SET_USER_ID(lua_State *L) {
+	dmLogInfo("set_user_id");
 	return 0;
 }
 

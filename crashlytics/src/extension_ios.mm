@@ -18,7 +18,9 @@
 
 static ExtensionInterface *extension_instance;
 int EXTENSION_INIT(lua_State *L) {return [extension_instance init_:L];}
-int EXTENSION_CRASH(lua_State *L) {return [extension_instance crash:L];}
+int EXTENSION_RECORD_EXCEPTION(lua_State *L) {return [extension_instance record_exception:L];}
+int EXTENSION_LOG(lua_State *L) {return [extension_instance log:L];}
+int EXTENSION_SET_USER_ID(lua_State *L) {return [extension_instance set_user_id:L];}
 
 -(id)init:(lua_State*)L {
 	self = [super init];
@@ -55,7 +57,7 @@ int EXTENSION_CRASH(lua_State *L) {return [extension_instance crash:L];}
 	return 0;
 }
 
--(int)crash:(lua_State*)L {
+-(int)record_exception:(lua_State*)L {
 	[Utils check_arg_count:L count:0];
 	if (![self check_is_initialized]) {
 		return 0;
@@ -65,6 +67,27 @@ int EXTENSION_CRASH(lua_State *L) {return [extension_instance crash:L];}
 
 	return 0;
 }
+
+-(int)log:(lua_State*)L {
+	[Utils check_arg_count:L count:1];
+	if (![self check_is_initialized]) {
+		return 0;
+	}
+	const char* message = [Utils to_cstring:L index:1];
+	[FIRCrashlytics.crashlytics log:[NSString stringWithUTF8String: message]];
+	return 0;
+}
+
+-(int)set_user_id:(lua_State*)L {
+	[Utils check_arg_count:L count:1];
+	if (![self check_is_initialized]) {
+		return 0;
+	}
+	const char* user_id = [Utils to_cstring:L index:1];
+	[FIRCrashlytics.crashlytics setUserID:[NSString stringWithUTF8String: user_id]];
+	return 0;
+}
+
 
 @end
 
